@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, MessageCircle, GraduationCap } from 'lucide-react';
 import Logo from './Logo';
+import { getWhatsAppUrl } from '../data/schoolData';
 
 const navLinks = [
   { label: 'Home', fullLabel: 'Home', path: '/' },
@@ -22,9 +23,7 @@ const navLinks = [
 
 function Header({ contact }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const whatsappHref = contact?.whatsappNumber
-    ? `https://wa.me/${contact.whatsappNumber}?text=Hello%20Raynott%20International%20School%2C%20I%20would%20like%20to%20enquire%20about%20admissions.`
-    : '';
+  const whatsappHref = getWhatsAppUrl(contact?.whatsappNumber);
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
@@ -58,7 +57,7 @@ function Header({ contact }) {
             <Link to="/admin/login" className="hover:text-[#FF8C00]">
               Staff Login
             </Link>
-            {whatsappHref && (
+            {whatsappHref ? (
               <a
                 href={whatsappHref}
                 target="_blank"
@@ -68,13 +67,21 @@ function Header({ contact }) {
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp
               </a>
+            ) : (
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1 rounded bg-green-600 px-2.5 py-0.5 font-medium text-white hover:bg-green-700"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                WhatsApp
+              </Link>
             )}
           </div>
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" onClick={() => setMenuOpen(false)}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link to="/" onClick={() => setMenuOpen(false)} className="min-w-0 flex-1">
           <Logo />
         </Link>
 
@@ -85,7 +92,7 @@ function Header({ contact }) {
           >
             Online Admission
           </Link>
-          {whatsappHref && (
+          {whatsappHref ? (
             <a
               href={whatsappHref}
               target="_blank"
@@ -95,6 +102,14 @@ function Header({ contact }) {
               <MessageCircle className="h-3.5 w-3.5" />
               WhatsApp Enquiry
             </a>
+          ) : (
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-1.5 rounded-md border border-green-600 px-3 py-2 text-xs font-semibold text-green-700 hover:bg-green-50"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp Enquiry
+            </Link>
           )}
         </div>
 

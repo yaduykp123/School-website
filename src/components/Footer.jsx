@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 import Logo from './Logo';
+import { getWhatsAppUrl } from '../data/schoolData';
 
 const currentYear = new Date().getFullYear();
 
 function Footer({ contact }) {
-  const whatsappHref = contact?.whatsappNumber
-    ? `https://wa.me/${contact.whatsappNumber}`
-    : '';
+  const whatsappHref = getWhatsAppUrl(contact?.whatsappNumber);
 
   return (
     <footer className="bg-slate-900 text-slate-300">
@@ -18,7 +17,7 @@ function Footer({ contact }) {
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
               Where Knowledge Meets Innovation and Every Child Gets an Opportunity to Shine.
             </p>
-            {whatsappHref && (
+            {whatsappHref ? (
               <a
                 href={whatsappHref}
                 target="_blank"
@@ -28,6 +27,14 @@ function Footer({ contact }) {
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Enquiry
               </a>
+            ) : (
+              <Link
+                to="/contact"
+                className="mt-4 inline-flex items-center gap-2 rounded-md bg-green-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-green-700"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp Enquiry
+              </Link>
             )}
           </div>
 

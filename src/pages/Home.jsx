@@ -122,40 +122,38 @@ function Home({ contact }) {
   return (
     <div>
       {/* 1. Welcome Banner */}
-      <section className="relative overflow-hidden bg-slate-900">
+      <section className="relative flex min-h-[460px] items-center overflow-hidden bg-slate-900 sm:min-h-[520px]">
         <img
           src={schoolImages.campus}
           alt="Raynott International School campus"
-          className="h-[460px] w-full object-cover opacity-55 sm:h-[520px]"
+          className="absolute inset-0 h-full w-full object-cover opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/65 to-transparent" />
-        <div className="absolute inset-0 flex items-center">
-          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl text-white">
-              <span className="inline-block rounded-full bg-[#FF8C00] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide">
-                Admissions Open 2027-28
-              </span>
-              <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">
-                Welcome to Raynott International School
-              </h1>
-              <p className="mt-3 text-base font-medium text-amber-200 sm:text-lg">
-                Inspiring Young Minds. Building Global Leaders.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-                Where Knowledge Meets Innovation and Every Child Gets an Opportunity to Shine.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button to="/admissions#online-form" variant="primary">
-                  Apply for Admission
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button to="/about" variant="blue">
-                  Explore Our School
-                </Button>
-                <Button href="#enquiry-section" variant="outlineWhite">
-                  Enquire Now
-                </Button>
-              </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/65 to-slate-900/20" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <div className="max-w-2xl text-white">
+            <span className="inline-block rounded-full bg-[#FF8C00] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide">
+              Admissions Open 2027-28
+            </span>
+            <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">
+              Welcome to Raynott International School
+            </h1>
+            <p className="mt-3 text-base font-medium text-amber-200 sm:text-lg">
+              Inspiring Young Minds. Building Global Leaders.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+              Where Knowledge Meets Innovation and Every Child Gets an Opportunity to Shine.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button to="/admissions#online-form" variant="primary" className="w-full sm:w-auto">
+                Apply for Admission
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button to="/about" variant="blue" className="w-full sm:w-auto">
+                Explore Our School
+              </Button>
+              <Button href="#enquiry-section" variant="outlineWhite" className="w-full sm:w-auto">
+                Enquire Now
+              </Button>
             </div>
           </div>
         </div>
@@ -619,6 +617,10 @@ function Home({ contact }) {
                 <img
                   src={getImageUrl(photo.imageUrl)}
                   alt={photo.title}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = schoolImages.campus;
+                  }}
                   className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="flex items-center justify-between px-4 py-3">

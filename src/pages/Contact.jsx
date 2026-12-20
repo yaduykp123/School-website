@@ -1,11 +1,13 @@
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import EnquiryForm from '../components/EnquiryForm';
+import { getWhatsAppUrl } from '../data/schoolData';
 
 function Contact({ contact }) {
-  const whatsappHref = contact?.whatsappNumber
-    ? `https://wa.me/${contact.whatsappNumber}?text=Hello%20Raynott%20International%20School%2C%20I%20have%20an%20enquiry.`
-    : '';
+  const whatsappHref = getWhatsAppUrl(
+    contact?.whatsappNumber,
+    'Hello Raynott International School, I have an enquiry.'
+  );
 
   return (
     <div>

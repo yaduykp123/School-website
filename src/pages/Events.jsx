@@ -93,6 +93,10 @@ function Events() {
                   <img
                     src={getImageUrl(ev.imageUrl) || schoolImages.campus}
                     alt={ev.title}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = schoolImages.campus;
+                    }}
                     className="h-48 w-full object-cover"
                   />
                   <div className="p-5">

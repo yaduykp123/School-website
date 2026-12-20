@@ -13,7 +13,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import api, { getImageUrl, SERVER_URL } from '../services/api';
-import { formatDate } from '../data/schoolData';
+import { formatDate, schoolImages } from '../data/schoolData';
 import Button from '../components/Button';
 
 const tabs = [
@@ -234,7 +234,10 @@ function AdminDashboard({ onContactUpdated }) {
   async function handleAddEvent(e) {
     e.preventDefault();
     try {
-      await api.post('/events', eventForm);
+      const res = await api.post('/events', eventForm);
+      setEvents((prev) =>
+        [res.data, ...prev].sort((a, b) => new Date(b.date) - new Date(a.date))
+      );
       setEventForm({
         title: '',
         category: 'Academic',
@@ -264,7 +267,8 @@ function AdminDashboard({ onContactUpdated }) {
   async function handleAddNews(e) {
     e.preventDefault();
     try {
-      await api.post('/news', newsForm);
+      const res = await api.post('/news', newsForm);
+      setNews((prev) => [res.data, ...prev]);
       setNewsForm({ title: '', type: 'News', date: '', summary: '', details: '' });
       showNotice('News item added.');
       loadAllData();
@@ -296,9 +300,8 @@ function AdminDashboard({ onContactUpdated }) {
         formData.append('imageUrl', galleryForm.imageUrl);
       }
 
-      await api.post('/gallery', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      const res = await api.post('/gallery', formData);
+      setGallery((prev) => [res.data, ...prev]);
       setGalleryForm({ title: '', category: 'School', imageUrl: '' });
       setGalleryFile(null);
       e.target.reset();
@@ -328,8 +331,11 @@ function AdminDashboard({ onContactUpdated }) {
         onContactUpdated(res.data.info);
       }
       showNotice('Contact information updated.');
-    } catch {
-      showNotice('Failed to save contact information.', true);
+    } catch (err) {
+      showNotice(
+        err.response?.data?.message || 'Failed to save contact information.',
+        true
+      );
     }
   }
 
@@ -366,7 +372,7 @@ function AdminDashboard({ onContactUpdated }) {
       </header>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="mb-6 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -378,7 +384,7 @@ function AdminDashboard({ onContactUpdated }) {
                   setMessage('');
                   setError('');
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-[#2563EB] text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -760,10 +766,10 @@ function AdminDashboard({ onContactUpdated }) {
                 <option value="Classroom">Classroom</option>
               </select>
               <div>
-                <label className="label-text">Upload Image File</label>
+                <label className="label-text">Upload Image File (JPG, PNG, WEBP, max 5MB)</label>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept=".jpg,.jpeg,.png,.webp"
                   onChange={(e) => setGalleryFile(e.target.files?.[0] || null)}
                   className="block w-full text-xs text-slate-600"
                 />
@@ -793,6 +799,10 @@ function AdminDashboard({ onContactUpdated }) {
                     <img
                       src={getImageUrl(photo.imageUrl)}
                       alt={photo.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = schoolImages.campus;
+                      }}
                       className="h-44 w-full object-cover"
                     />
                     <div className="flex items-center justify-between px-4 py-3">

@@ -97,9 +97,7 @@ function Admissions({ contact }) {
         formData.append('document', documentFile);
       }
 
-      const res = await api.post('/admissions', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      const res = await api.post('/admissions', formData);
 
       setConfirmation({
         message: res.data.message,

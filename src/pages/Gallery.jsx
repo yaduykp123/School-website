@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import api, { getImageUrl } from '../services/api';
-import { fallbackGallery } from '../data/schoolData';
+import { fallbackGallery, schoolImages } from '../data/schoolData';
 import PageBanner from '../components/PageBanner';
 import SectionHeading from '../components/SectionHeading';
 
@@ -69,6 +69,10 @@ function Gallery() {
                   <img
                     src={getImageUrl(photo.imageUrl)}
                     alt={photo.title}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = schoolImages.campus;
+                    }}
                     className="h-60 w-full object-cover"
                   />
                   <figcaption className="flex items-center justify-between px-4 py-3">

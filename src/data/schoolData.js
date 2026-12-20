@@ -166,3 +166,9 @@ export function formatDate(value) {
     year: 'numeric',
   });
 }
+
+export function getWhatsAppUrl(number, message = 'Hello Raynott International School, I would like to enquire about admissions.') {
+  const digits = String(number || '').replace(/\D/g, '');
+  if (!digits) return '';
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
